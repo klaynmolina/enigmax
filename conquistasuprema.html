@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <link rel="icon" type="image/png" href="km-gray.png">
+    <meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; upgrade-insecure-requests; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://formsubmit.co; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conquista Suprema! - 100 Níveis Concluídos</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .trophy {
+            font-size: 5rem;
+            animation: pulse 1.2s infinite alternate;
+        }
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.12); }
+        }
+        #feedback-modal, #niveis-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        #feedback-modal .modal-content, #niveis-modal .modal-content {
+            position: relative;
+            background: #121212;
+            border: 1px solid #292929;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            border-radius: 4px;
+            box-shadow: 0 0 25px rgba(0,0,0,0.9);
+        }
+        #feedback-modal h2, #niveis-modal h2 {
+            color: #fff;
+            margin-top: 0;
+        }
+        #feedback-modal p, #niveis-modal p {
+            color: #bbb;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        #feedback-modal textarea {
+            width: 100%;
+            height: 150px;
+            background: #0b0b0b;
+            color: #fff;
+            border: 1px solid #333;
+            padding: 12px;
+            font-family: inherit;
+            font-size: 1rem;
+            border-radius: 4px;
+            box-sizing: border-box;
+            margin-bottom: 15px;
+        }
+        #feedback-modal .modal-buttons, #niveis-modal .modal-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+        #feedback-modal button, #niveis-modal button {
+            padding: 10px 25px;
+            color: #ccc;
+            border: 2px solid transparent;
+            border-radius: 12px;
+            background:
+                linear-gradient(#1a1a1a, #1a1a1a) padding-box,
+                linear-gradient(to left, turquoise, steelblue, rebeccapurple) border-box;
+            font-family: inherit;
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.25s ease;
+        }
+        #feedback-modal button:hover, #niveis-modal button:hover {
+            color: #fff;
+            background:
+                linear-gradient(#2b2b2b, #2b2b2b) padding-box,
+                linear-gradient(to left, turquoise, steelblue, rebeccapurple) border-box;
+            box-shadow: 0 0 14px rgba(147, 112, 219, 0.35);
+        }
+        #feedback-modal button.send-btn, #niveis-modal button.send-btn {
+            color: #000;
+            background:
+                linear-gradient(#40e0d0, #40e0d0) padding-box,
+                linear-gradient(to left, turquoise, steelblue, rebeccapurple) border-box;
+        }
+        #feedback-modal button.send-btn:hover, #niveis-modal button.send-btn:hover {
+            color: #000;
+            background:
+                linear-gradient(#7ff0e6, #7ff0e6) padding-box,
+                linear-gradient(to left, turquoise, steelblue, rebeccapurple) border-box;
+            box-shadow: 0 0 18px rgba(64, 224, 208, 0.45);
+        }
+        #feedback-modal .close-btn, #niveis-modal .close-btn {
+            background: transparent;
+            border: none;
+            color: #888;
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            padding: 0;
+            cursor: pointer;
+}
+
+        /* Estrelas de avaliação */
+        .star-rating {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .star {
+            font-size: 2rem;
+            color: #444;
+            transition: color 0.2s;
+            cursor: pointer;
+            user-select: none;
+        }
+        .star.selected {
+            color: #40e0d0;
+        }
+        #niveis-modal input[type="number"] {
+            width: 100%;
+            background: #0b0b0b;
+            color: #fff;
+            border: 1px solid #333;
+            padding: 12px;
+            font-family: inherit;
+            font-size: 1rem;
+            border-radius: 4px;
+            box-sizing: border-box;
+            margin-bottom: 15px;
+            outline: none;
+        }
+        #niveis-modal input[type="number"]:focus {
+            border-color: #777;
+        }
+    </style>
+</head>
+<body>
+    <div class="terminal-card" style="border-color: #ffd700; box-shadow: 0 0 35px rgba(255, 215, 0, 0.25);">
+        <header class="header">
+            <h1 style="color: #ffd700;">CONQUISTA SUPREMA!</h1>
+            <p class="subtitle">Você completou todos os 100 níveis do Riddle</p>
+        </header>
+
+        <div class="content">
+            <div class="trophy">🏆</div>
+            <p style="margin-top: 20px; font-size: 1.3rem; color: #fff;">
+                Parabéns! Você chegou ao final dos <strong>100 Níveis</strong>!
+            </p>
+            <p style="color: #bbb; font-size: 0.95rem; margin-top: 15px; line-height: 1.7;">
+                Sem precisar de códigos complicados, você usou sua inteligência, lógica, atenção 
+                aos detalhes, conhecimentos gerais e pensamento lateral para desvendar cada um dos 100 mistérios.
+            </p>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <button class="btn-start" style="display: inline-block; padding: 12px 35px; font-family:inherit; font-size:0.9rem; cursor:pointer; text-transform:uppercase; letter-spacing:1px;" onclick="pedirNiveis()">
+                Pedir Mais Níveis
+            </button>
+            <button class="btn-start" style="display: inline-block; padding: 12px 35px; font-family:inherit; font-size:0.9rem; cursor:pointer; text-transform:uppercase; letter-spacing:1px; margin-left:15px;" onclick="abrirFeedback()">
+                Enviar Feedback
+            </button>
+            <a href="index.html" class="btn-start" style="display: inline-block; padding: 12px 35px; font-family:inherit; font-size:0.9rem; cursor:pointer; text-transform:uppercase; letter-spacing:1px; margin-left:15px; text-decoration:none;">
+                Página Inicial
+            </a>
+        </div>
+
+        <p style="margin-top: 25px; font-size: 1rem; color: #ccc;">Obrigada por jogar 💜</p>
+
+        <div class="hint-bar" style="border-top: 1px dashed #444; margin-top: 25px;">
+            <a href="https://klaynmolina.com.br/" class="gradient" target="_blank">Owner: KlaynMolina</a>
+        </div>
+    </div>
+
+    <!-- Modal de Feedback -->
+    <div id="feedback-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="fecharFeedback()">&times;</span>
+            <h2>📝 Enviar Feedback</h2>
+            <p>Sua avaliação é muito importante para melhorar o ENIGMAX!</p>
+            <p id="avaliacao-label" style="font-size:0.85rem; color:#888; margin-bottom:15px;">
+                Avalie de 1 a 5 estrelas:
+            </p>
+            <div class="star-rating" id="star-rating">
+                <span class="star" data-rating="1">★</span>
+                <span class="star" data-rating="2">★</span>
+                <span class="star" data-rating="3">★</span>
+                <span class="star" data-rating="4">★</span>
+                <span class="star" data-rating="5">★</span>
+            </div>
+            <div id="horrivel-wrap" style="display:none; text-align:center; margin-bottom:10px;"><button type="button" id="btn-horrivel" class="btn-horrivel">HORRÍVEL</button></div>
+            <input type="hidden" id="feedback-rating" value="0">
+            <p id="feedback-dica" style="font-size:0.85rem; color:#888; margin-top:10px; margin-bottom:20px;">
+                Conte o que achou do jogo, o que pode melhorar e o que seria interessante adicionar.
+            </p>
+            <textarea id="feedback-texto" placeholder="Escreva seu feedback aqui..."></textarea>
+            <div class="modal-buttons" id="feedback-botoes">
+                <button class="close-btn-modal" onclick="fecharFeedback()">Cancelar</button>
+                <button class="send-btn" onclick="enviarFeedback()">Enviar</button>
+            </div>
+            <div id="feedback-sucesso" style="display:none; text-align:center; margin-top:15px;">
+                <a href="index.html" class="btn-continue" style="display:inline-block; padding:12px 30px; text-decoration:none;">Voltar à página inicial</a>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Modal de Pedir Mais Níveis -->
+    <div id="niveis-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="fecharNiveis()">&times;</span>
+            <h2>🏆 Pedir Mais Níveis</h2>
+            <p>Quantos níveis a mais você deseja que o desenvolvedor adicione ao jogo?</p>
+            <p style="font-size:0.85rem; color:#888; margin-bottom:15px;">
+                🥇 Apenas pessoas que completaram todos os níveis podem fazer esta solicitação.
+            </p>
+            <input type="number" id="niveis-input" min="1" placeholder="Quantidade de níveis...">
+            <div class="modal-buttons">
+                <button class="close-btn-modal" onclick="fecharNiveis()">Cancelar</button>
+                <button class="send-btn" onclick="enviarPedidoNiveis()">Enviar</button>
+            </div>
+        </div>
+    </div>
+    <script src="feedback.js"></script>
+    <!-- Áudio: música comum se chegou corretamente; som de erro se caiu de paraquedas -->
+    <audio id="bg-audio" loop preload="auto">
+        <source src="sonican-ethereal-mystery-cinematic-ambient-piano-loop-591069.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="som-erro" preload="auto">
+        <source src="som-de-erro-do-windows.mp3" type="audio/mpeg">
+    </audio>
+    <button id="audio-toggle" class="audio-toggle" title="Ativar/desativar áudio" aria-label="Ativar/desativar áudio" style="display:none;">🔇</button>
+    <script src="audio-final.js"></script>    <script src="bloqueio.js"></script>
+</body>
+</html>

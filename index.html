@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <link rel="icon" type="image/png" href="km-gray.png">
+    <meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; upgrade-insecure-requests; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://formsubmit.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENIGMAX - Início</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="terminal-card">
+        <img src="enigmax-capa.png" alt="ENIGMAX - capa" class="capa">
+        <header class="header">
+            <h1 class="gradient"><span>E</span><span>N</span><span>I</span><span>G</span><span>M</span><span>A</span><span>X</span></h1>
+            <p class="subtitle">inspirado no pioneiro dos web riddles brasileiros</p>
+        </header>
+
+        <div class="content">
+            <div class="regras-inline">
+                <p style="margin-bottom: 25px;">
+                    <strong>Regras do Jogo:</strong><br>
+                    Descubra a palavra-chave em cada nível (sem espaços e sem acentos).
+                </p>
+
+                <p style="margin-bottom: 25px;">
+                    Avance alterando o endereço do navegador (ex.: <code>nivel1.html</code> &rarr; <code>resposta.html</code>) ou inserindo a resposta na caixa de resposta.
+                </p>
+
+                <p style="margin-bottom: 35px;">
+                    Use sua observação, lógica, atenção aos detalhes e, se quiser, pesquisas externas.
+                </p>
+            </div>
+
+            <button id="btn-regras" class="btn-start regras-btn" style="display: none; font-family: inherit; cursor: pointer;">Regras do Jogo</button>
+
+            <div style="margin: 25px 0;">
+                <a href="nivel1.html" class="btn-start" style="display: inline-block; padding: 12px 45px;">Iniciar Jogo</a>
+            </div>
+
+            <div style="margin-top: 30px; border-top: 1px dashed #333; padding-top: 20px;">
+                <p style="margin-bottom: 10px;">Já resolveu alguns níveis? Continue de onde parou:</p>
+                <input type="text" id="levelInput" class="resume-input" placeholder="Digite a resposta do último enigma resolvido..." style="width: 100%; padding: 12px; background: #111; color: #fff; border: 1px solid #333; font-family: inherit;">
+                <div class="botoes-continue">
+                    <button class="btn-continue" id="btn-continue" onclick="continuar()" style="padding: 12px 30px;">Continuar</button>
+                    <button class="btn-continue" style="padding: 12px 30px;" onclick="abrirFeedback()">Enviar Feedback</button>
+                </div>
+                <div id="feedback" style="margin-top: 10px; color: #ff6b6b;"></div>
+            </div>
+        </div>
+
+        <div class="hint-bar" style="margin-top: 25px;">
+            <a href="https://klaynmolina.com.br/" class="gradient" target="_blank">Owner: KlaynMolina</a>
+        </div>
+    </div>
+
+    <script src="riddle.js"></script>
+
+    <!-- Modal de Feedback -->
+    <div id="feedback-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="fecharFeedback()">&times;</span>
+            <h2>📝 Enviar Feedback</h2>
+            <p>Sua avaliação é muito importante para melhorar o ENIGMAX!</p>
+            <p id="avaliacao-label" style="font-size:0.85rem; color:#888; margin-bottom:15px;">
+                Avalie de 1 a 5 estrelas:
+            </p>
+            <div class="star-rating" id="star-rating">
+                <span class="star" data-rating="1">★</span>
+                <span class="star" data-rating="2">★</span>
+                <span class="star" data-rating="3">★</span>
+                <span class="star" data-rating="4">★</span>
+                <span class="star" data-rating="5">★</span>
+            </div>
+            <div id="horrivel-wrap" style="display:none; text-align:center; margin-bottom:10px;"><button type="button" id="btn-horrivel" class="btn-horrivel">HORRÍVEL</button></div>
+            <input type="hidden" id="feedback-rating" value="0">
+            <p id="feedback-dica" style="font-size:0.85rem; color:#888; margin-top:10px; margin-bottom:20px;">
+                Conte o que achou do jogo, o que pode melhorar e o que seria interessante adicionar.
+            </p>
+            <textarea id="feedback-texto" placeholder="Escreva seu feedback aqui..."></textarea>
+            <div class="modal-buttons" id="feedback-botoes">
+                <button class="close-btn-modal" onclick="fecharFeedback()">Cancelar</button>
+                <button class="send-btn" onclick="enviarFeedback()">Enviar</button>
+            </div>
+            <div id="feedback-sucesso" style="display:none; text-align:center; margin-top:15px;">
+                <a href="index.html" class="btn-continue" style="display:inline-block; padding:12px 30px; text-decoration:none;">Voltar à página inicial</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="feedback.js"></script>
+    <!-- Áudio ambiente -->
+    <audio id="bg-audio" loop preload="auto">
+        <source src="sonican-ethereal-mystery-cinematic-ambient-piano-loop-591069.mp3" type="audio/mpeg">
+    </audio>
+    <button id="audio-toggle" class="audio-toggle" title="Ativar/desativar áudio" aria-label="Ativar/desativar áudio">🔇</button>
+    <script src="audio.js" data-forcar="1"></script>    <script src="regras.js"></script>
+<script src="bloqueio.js"></script>
+</body>
+</html>
