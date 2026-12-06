@@ -1,9 +1,14 @@
 // Bloqueio de menu de contexto e atalhos de inspeção (dissuasão; não é segurança real)
+var paginaAtual = location.pathname.split('/').pop() || 'index.html';
+var paginaPodeInspetor = paginaAtual === 'conquistasuprema.html';
+
 document.addEventListener('contextmenu', function (e) {
+    if (paginaPodeInspetor) return;
     e.preventDefault();
 });
 
 document.addEventListener('keydown', function (e) {
+    if (paginaPodeInspetor) return;
     var k = (e.key || '').toLowerCase();
     if (k === 'f12' ||
         (e.ctrlKey && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) ||
@@ -30,9 +35,17 @@ if (location.protocol === 'http:' && !_eRedeLocal(location.hostname)) {
 }
 
 
+// Teste no celular: permite abrir SOMENTE a pagina final via IP da rede local (192.168.x.x etc.).
+// Nao enfraquece a trava no dominio publico: localhost/127.0.0.1 (harness de testes)
+// e hosts nao-locais continuam exigindo o marcador de sessao.
+function _eAcessoTesteLan(host) {
+    if (host === 'localhost' || host === '127.0.0.1' || host === '::1') { return false; }
+    return _eRedeLocal(host);
+}
+
 // Bloqueio de acesso direto via URL a níveis do jogo (corrente sequencial)
 (function() {
-    var paginasLivres = ['index.html', '404.html', 'resposta.html', 'palhacada.html', 'obrigada.html', 'em-construcao.html'];
+    var paginasLivres = ['index.html', '404.html', 'resposta.html', 'palhacada.html', 'obrigada.html', 'em-construcao.html', 'outros-enigmax.html'];
     var paginaAtual = location.pathname.split('/').pop() || 'index.html';
 
     if (!paginasLivres.includes(paginaAtual) && paginaAtual.endsWith('.html')) {
@@ -44,7 +57,8 @@ if (location.protocol === 'http:' && !_eRedeLocal(location.hostname)) {
             var voltouAvancouOuRecarregou = navType === 'back_forward' || navType === 'reload';
             liberado = voltouAvancouOuRecarregou ||
                        historico.indexOf(paginaAtual) !== -1 ||
-                       sessionStorage.getItem('nivel_atual') === paginaAtual;
+                       sessionStorage.getItem('nivel_atual') === paginaAtual ||
+                       (paginaAtual === 'conquistasuprema.html' && _eAcessoTesteLan(location.hostname));
             if (liberado) {
                 if (historico.indexOf(paginaAtual) === -1) historico.push(paginaAtual);
                 sessionStorage.setItem('nivel_historico', JSON.stringify(historico));

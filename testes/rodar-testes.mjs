@@ -13,7 +13,7 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const RAIZ_JOGO = 'G:/Meu Drive/IA/doubt-riddle';
+const RAIZ_JOGO = 'G:/Meu Drive/IA/riddle-enigmax';
 const ARQUIVO_NIVEIS = 'G:/Meu Drive/IA/niveis.txt';
 const PYTHON = 'C:/Users/Molina/AppData/Local/Programs/Python/Python312/python.exe';
 const PORTA = 8199;
@@ -282,7 +282,7 @@ async function testarEspeciais(context) {
     console.log('\n▶ Páginas especiais e easter eggs');
     const page = await context.newPage();
 
-    for (const p of ['index.html', '404.html', 'resposta.html', 'palhacada.html', 'obrigada.html']) {
+    for (const p of ['index.html', '404.html', 'resposta.html', 'palhacada.html', 'obrigada.html', 'outros-enigmax.html']) {
         await deveFicar(page, `${BASE}/${p}`, p, `acesso livre: ${p}`);
     }
 
