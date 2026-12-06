@@ -145,3 +145,14 @@ window.onclick = function (event) {
     if (fm && event.target == fm) { fecharFeedback(); }
     if (nm && event.target == nm) { fecharNiveis(); }
 }
+
+// Liga os controles sem handlers inline (necessário para CSP sem 'unsafe-inline')
+function _ligarClique(id, fn) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("click", fn);
+}
+_ligarClique("btn-abrir-feedback", abrirFeedback);
+_ligarClique("fechar-feedback", fecharFeedback);
+_ligarClique("cancelar-feedback", fecharFeedback);
+_ligarClique("enviar-feedback", enviarFeedback);
+_ligarClique("btn-outros-enigmax", function () { window.location.href = "outros-enigmax.html"; });

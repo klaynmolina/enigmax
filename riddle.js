@@ -58,7 +58,7 @@ function _enigmaxSha256(bytes) {
     return out;
 }
 
-function _enigmaxAesGcmDecrypt(keyBytes, ivBytes, dataBytes) {
+function _enigmaxAesGcmDecrypt(keyBytes, ivBytes, dataBytes, tagBytes) {
     function gfMul(a, b) {
         var r = 0;
         while (b) {
@@ -139,7 +139,52 @@ function _enigmaxAesGcmDecrypt(keyBytes, ivBytes, dataBytes) {
         counter[12] = (c32 >>> 24) & 0xff; counter[13] = (c32 >>> 16) & 0xff;
         counter[14] = (c32 >>> 8) & 0xff; counter[15] = c32 & 0xff;
     }
-    return out;
+    // Verificação da etiqueta GCM (GHASH): autentica os dados, como a WebCrypto faz
+    if (!tagBytes || tagBytes.length !== 16) return null;
+    var H = _palavras(encryptBlock([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]), 0);
+    function _mul128(x, y) {
+        var z = [0, 0, 0, 0];
+        var v = [y[0] >>> 0, y[1] >>> 0, y[2] >>> 0, y[3] >>> 0];
+        for (var bit = 0; bit < 128; bit++) {
+            if ((x[bit >> 5] >>> (31 - (bit & 31))) & 1) {
+                z[0] ^= v[0]; z[1] ^= v[1]; z[2] ^= v[2]; z[3] ^= v[3];
+            }
+            var lsb = v[3] & 1;
+            v[3] = ((v[3] >>> 1) | ((v[2] & 1) << 31)) >>> 0;
+            v[2] = ((v[2] >>> 1) | ((v[1] & 1) << 31)) >>> 0;
+            v[1] = ((v[1] >>> 1) | ((v[0] & 1) << 31)) >>> 0;
+            v[0] = (v[0] >>> 1) >>> 0;
+            if (lsb) v[0] = (v[0] ^ 0xe1000000) >>> 0;
+        }
+        return z;
+    }
+    function _palavras(bytes, off) {
+        return [((bytes[off] << 24) | (bytes[off+1] << 16) | (bytes[off+2] << 8) | bytes[off+3]) >>> 0,
+                ((bytes[off+4] << 24) | (bytes[off+5] << 16) | (bytes[off+6] << 8) | bytes[off+7]) >>> 0,
+                ((bytes[off+8] << 24) | (bytes[off+9] << 16) | (bytes[off+10] << 8) | bytes[off+11]) >>> 0,
+                ((bytes[off+12] << 24) | (bytes[off+13] << 16) | (bytes[off+14] << 8) | bytes[off+15]) >>> 0];
+    }
+    var X = [0, 0, 0, 0];
+    var totalBlocos = Math.ceil(dataBytes.length / 16) * 16;
+    for (var off = 0; off < totalBlocos; off += 16) {
+        var bloco = new Uint8Array(16);
+        for (var k = 0; k < 16 && off + k < dataBytes.length; k++) bloco[k] = dataBytes[off + k];
+        var wb = _palavras(bloco, 0);
+        X = _mul128([X[0] ^ wb[0], X[1] ^ wb[1], X[2] ^ wb[2], X[3] ^ wb[3]], H);
+    }
+    var lenBits = dataBytes.length * 8;
+    var lenBloco = [0, 0, Math.floor(lenBits / 4294967296) >>> 0, lenBits >>> 0];
+    X = _mul128([X[0] ^ lenBloco[0], X[1] ^ lenBloco[1], X[2] ^ lenBloco[2], X[3] ^ lenBloco[3]], H);
+    var j0 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1];
+    for (var q = 0; q < 12; q++) j0[q] = ivBytes[q];
+    var mascara = _palavras(encryptBlock(j0), 0);
+    var tagFinal = [X[0] ^ mascara[0], X[1] ^ mascara[1], X[2] ^ mascara[2], X[3] ^ mascara[3]];
+    var tagOk = true;
+    for (var t = 0; t < 16; t++) {
+        var esperado = (tagFinal[t >> 2] >>> (24 - (t & 3) * 8)) & 0xff;
+        if (esperado !== tagBytes[t]) tagOk = false;
+    }
+    return tagOk ? out : null;
 }
 
 async function decryptPayload(password, hexPayload) {
@@ -179,7 +224,8 @@ async function decryptPayload(password, hexPayload) {
 
         // Fallback (HTTP na rede local, sem WebCrypto): SHA-256 + AES-256-GCM em JS puro
         const chaveFallback = _enigmaxSha256(encoder.encode(password));
-        const textoFallback = _enigmaxAesGcmDecrypt(chaveFallback, iv, data);
+        const textoFallback = _enigmaxAesGcmDecrypt(chaveFallback, iv, data, tag);
+        if (!textoFallback) { return null; }
         return new TextDecoder("utf-8", { fatal: true }).decode(textoFallback);
     } catch (e) {
         return null;
@@ -247,6 +293,10 @@ document.addEventListener("DOMContentLoaded", () => {
             try { sessionStorage.setItem("nivel_atual", "nivel1.html"); } catch (e) {}
             window.location.href = "nivel1.html";
         });
+    }
+    const btnContinue = document.getElementById("btn-continue");
+    if (btnContinue) {
+        btnContinue.addEventListener("click", continuar);
     }
     const input = document.getElementById("levelInput");
     if (input) {
