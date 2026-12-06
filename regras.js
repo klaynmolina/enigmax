@@ -2,14 +2,8 @@
 (function () {
     var btn = document.getElementById('btn-regras');
 
-    // Nas páginas que não têm o botão no HTML (níveis), cria um flutuante
-    if (!btn) {
-        btn = document.createElement('button');
-        btn.id = 'btn-regras';
-        btn.className = 'regras-toggle';
-        btn.textContent = 'REGRAS';
-        document.body.appendChild(btn);
-    }
+    // Regras apenas na página inicial: nas demais telas não cria o botão flutuante
+    if (!btn) { return; }
 
     if (document.getElementById('regras-modal')) { return; }
 
@@ -20,7 +14,7 @@
             '<span class="close-btn" id="fechar-regras">&times;</span>' +
             '<h2>📜 Regras do Jogo</h2>' +
             '<p>Descubra a palavra-chave em cada nível (sem espaços e sem acentos).</p>' +
-            '<p>Avance alterando o endereço do navegador ou inserindo a resposta na caixa de resposta.</p>' +
+            '<p>Avance inserindo a resposta na caixa de resposta de cada nível (sem espaços e sem acentos). Não é possível acessar níveis diretamente pelo endereço do navegador.</p>' +
             '<p>Use sua observação, lógica, atenção aos detalhes e, se quiser, pesquisas externas.</p>' +
         '</div>';
 
