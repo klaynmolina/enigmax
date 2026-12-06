@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <link rel="icon" type="image/png" href="km-gray.png">
+    <meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; upgrade-insecure-requests; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://formsubmit.co; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outros ENIGMAX</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .outros-container {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .outros-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .outros-card {
+            border: 1px solid #292929;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            background: #1a1a1a;
+            transition: transform 0.2s;
+        }
+        .outros-card:hover {
+            transform: translateY(-5px);
+            border-color: #40e0d0;
+        }
+        .outros-card h2 {
+            color: #40e0d0;
+            margin-bottom: 10px;
+            font-size: 1.6rem;
+        }
+        .outros-card p {
+            color: #ccc;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+        .outros-card .btn-enigmax {
+            width: 100%;
+            padding: 12px 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="terminal-card">
+        <header class="header">
+            <h1>Outros ENIGMAX</h1>
+            <p class="subtitle">Escolha outro enigma para resolver</p>
+        </header>
+
+        <div class="content">
+            <div class="outros-container">
+                <div class="outros-grid">
+                    <div class="outros-card">
+                        <h2>🎬 ENIGMAX FILMES</h2>
+                        <p>Enigmas baseados em filmes, cenas icônicas e frases marcantes do cinema.</p>
+                        <a href="#" class="btn-enigmax btn-continue">Começar ENIGMAX FILMES</a>
+                    </div>
+                    <div class="outros-card">
+                        <h2>🎮 ENIGMAX JOGOS</h2>
+                        <p>Enigmas inspirados em jogos eletrônicos, consoles e personagens de games.</p>
+                        <a href="#" class="btn-enigmax btn-continue">Começar ENIGMAX JOGOS</a>
+                    </div>
+                    <div class="outros-card">
+                        <h2>📚 ENIGMAX LIVROS</h2>
+                        <p>Enigmas criados a partir de livros, autores e histórias da literatura.</p>
+                        <a href="#" class="btn-enigmax btn-continue">Começar ENIGMAX LIVROS</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top:30px; text-align:center;">
+            <a href="conquistasuprema.html" class="btn-continue" style="display:inline-block; padding:12px 30px; text-decoration:none;">← Voltar à Conquista Suprema</a>
+        </div>
+
+        <div class="hint-bar" style="border-top: 1px dashed #444; margin-top: 30px; padding-top: 15px;">
+            <a href="https://klaynmolina.com.br/" class="gradient" target="_blank">Owner: KlaynMolina</a>
+        </div>
+    </div>
+
+    <!-- Áudio -->
+    <audio id="bg-audio" loop preload="auto">
+        <source src="sonican-ethereal-mystery-cinematic-ambient-piano-loop-591069.mp3" type="audio/mpeg">
+    </audio>
+    <button id="audio-toggle" class="audio-toggle" title="Ativar/desativar áudio" aria-label="Ativar/desativar áudio" style="display:none;">🔇</button>
+
+    <!-- Scripts -->
+    <script src="audio.js"></script>
+    <script src="bloqueio.js"></script>
+</body>
+</html>

@@ -13,13 +13,17 @@
         .erro-card h1 {
             color: #f87171;
         }
-        .erro-icone {
-            font-size: 4rem;
-            animation: pulse 1.5s infinite alternate;
+        .capa-404 {
+            display: block;
+            width: auto;
+            max-width: 100%;
+            max-height: 26vh;
+            object-fit: contain;
+            margin: 0 auto;
+            border-radius: 12px;
         }
-        @keyframes pulse {
-            from { transform: scale(1); }
-            to { transform: scale(1.08); }
+        @media (max-height: 700px) {
+            .capa-404 { max-height: 18vh; }
         }
     </style>
 </head>
@@ -31,7 +35,7 @@
         </header>
 
         <div class="content">
-            <div class="erro-icone">🕳️</div>
+            <img src="enigmax-capa.png" alt="ENIGMAX - capa" class="capa-404">
             <p style="margin-top: 15px; font-size: 1.1rem; line-height: 1.6;">
                 Esse nível não existe.
             </p>

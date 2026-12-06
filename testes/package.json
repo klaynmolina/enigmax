@@ -1,0 +1,11 @@
+{
+  "name": "testes-enigmax",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node rodar-testes.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.49.0"
+  }
+}

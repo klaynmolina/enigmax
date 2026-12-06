@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640" width="512" height="640">
+  <defs>
+    <radialGradient id="rosto" cx="50%" cy="35%" r="72%">
+      <stop offset="0%" stop-color="#f2f4ee"/>
+      <stop offset="50%" stop-color="#cdd2ca"/>
+      <stop offset="85%" stop-color="#8d938a"/>
+      <stop offset="100%" stop-color="#5f655c"/>
+    </radialGradient>
+    <radialGradient id="boca" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#5c1414"/>
+      <stop offset="55%" stop-color="#2a0505"/>
+      <stop offset="100%" stop-color="#050000"/>
+    </radialGradient>
+    <radialGradient id="iris" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff6b4a"/>
+      <stop offset="55%" stop-color="#c41e1e"/>
+      <stop offset="100%" stop-color="#5c0000"/>
+    </radialGradient>
+    <linearGradient id="capuz" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#20241f"/>
+      <stop offset="100%" stop-color="#070907"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ombros / gola escura -->
+  <path d="M96 640 Q118 552 196 532 L316 532 Q394 552 416 640 Z" fill="#0b0c0b"/>
+  <path d="M140 640 Q152 572 256 556 Q360 572 372 640 Z" fill="#171917"/>
+  <path d="M140 640 L164 596 L196 630 L224 584 L256 628 L288 584 L316 630 L348 596 L372 640 Z" fill="#060706"/>
+
+  <!-- capuz ao redor do rosto -->
+  <path d="M256 96 Q392 100 404 268 Q412 386 372 468 Q330 546 256 552 Q182 546 140 468 Q100 386 108 268 Q120 100 256 96 Z" fill="url(#capuz)"/>
+
+  <!-- rosto -->
+  <path d="M256 112 Q372 118 382 262 Q390 356 356 434 Q324 508 256 514 Q188 508 156 434 Q122 356 130 262 Q140 118 256 112 Z" fill="url(#rosto)"/>
+
+  <!-- sombras do rosto -->
+  <path d="M136 280 Q126 350 148 424 Q164 480 204 504 Q166 462 152 402 Q134 340 136 280 Z" fill="#6e746b" opacity="0.5"/>
+  <path d="M376 280 Q386 350 364 424 Q348 480 308 504 Q346 462 360 402 Q378 340 376 280 Z" fill="#6e746b" opacity="0.5"/>
+
+  <!-- rugas da testa -->
+  <path d="M192 178 Q256 160 320 178" stroke="#7f867d" stroke-width="4" fill="none"/>
+  <path d="M184 198 Q256 178 328 198" stroke="#7f867d" stroke-width="4" fill="none"/>
+  <path d="M222 154 Q256 146 290 154" stroke="#92988e" stroke-width="3" fill="none"/>
+
+  <!-- chapéu pequeno e torto -->
+  <path d="M196 120 Q200 84 224 74 Q240 68 244 50 Q252 66 266 70 Q292 80 290 122 Z" fill="#0f0f0f"/>
+  <ellipse cx="242" cy="122" rx="58" ry="12" fill="#080808" transform="rotate(-6 242 122)"/>
+
+  <!-- maquiagem negra: pontos que sobem como chifres -->
+  <path d="M150 250 Q180 200 226 214 Q254 222 260 258 Q246 300 208 308 Q164 308 150 250 Z" fill="#050505"/>
+  <path d="M362 250 Q332 200 286 214 Q258 222 252 258 Q266 300 304 308 Q348 308 362 250 Z" fill="#050505"/>
+  <path d="M150 250 Q168 236 186 244 L166 282 Z" fill="#050505"/>
+  <path d="M362 250 Q344 236 326 244 L346 282 Z" fill="#050505"/>
+
+  <!-- olhos vermelhos -->
+  <circle cx="206" cy="262" r="17" fill="url(#iris)"/>
+  <circle cx="306" cy="262" r="17" fill="url(#iris)"/>
+  <circle cx="206" cy="262" r="6" fill="#0a0000"/>
+  <circle cx="306" cy="262" r="6" fill="#0a0000"/>
+
+  <!-- nariz -->
+  <path d="M256 300 L241 338 Q256 350 271 338 Z" fill="#0d0d0d"/>
+
+  <!-- boca gigante escancarada -->
+  <path d="M170 382 Q256 340 342 382 Q366 440 336 492 Q256 540 176 492 Q146 440 170 382 Z" fill="url(#boca)"/>
+
+  <!-- dentes superiores irregulares -->
+  <path d="M186 392 L200 428 L214 388 L230 430 L246 386 L258 432 L274 386 L290 430 L306 388 L320 426 L330 394"
+        stroke="#ece8db" stroke-width="12" fill="none" stroke-linejoin="miter" stroke-linecap="square"/>
+
+  <!-- dentes inferiores irregulares -->
+  <path d="M190 480 L204 452 L218 484 L234 450 L250 486 L266 450 L282 486 L298 452 L312 480"
+        stroke="#dcd8c9" stroke-width="10" fill="none" stroke-linejoin="miter" stroke-linecap="square"/>
+
+  <!-- marcas e cicatrizes -->
+  <path d="M168 344 L154 380 M344 344 L358 380" stroke="#767c73" stroke-width="5" stroke-linecap="round"/>
+  <path d="M356 404 L372 398 M360 420 L378 418" stroke="#5f655c" stroke-width="3" stroke-linecap="round"/>
+</svg>

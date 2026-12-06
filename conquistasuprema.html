@@ -212,22 +212,9 @@
         </div>
     </div>
 
-
-    <!-- Modal de Pedir Mais Níveis -->
-    <div id="niveis-modal">
-        <div class="modal-content">
-            <span class="close-btn" onclick="fecharNiveis()">&times;</span>
-            <h2>🏆 Pedir Mais Níveis</h2>
-            <p>Quantos níveis a mais você deseja que o desenvolvedor adicione ao jogo?</p>
-            <p style="font-size:0.85rem; color:#888; margin-bottom:15px;">
-                🥇 Apenas pessoas que completaram todos os níveis podem fazer esta solicitação.
-            </p>
-            <input type="number" id="niveis-input" min="1" placeholder="Quantidade de níveis...">
-            <div class="modal-buttons">
-                <button class="close-btn-modal" onclick="fecharNiveis()">Cancelar</button>
-                <button class="send-btn" onclick="enviarPedidoNiveis()">Enviar</button>
-            </div>
-        </div>
+    <!-- Botão: Começa os outros ENIGMAX -->
+    <div style="text-align:center; margin-top:30px;">
+        <button id="btn-outros-enigmax" class="btn-continue" style="padding:12px 30px; font-family: inherit;">Começa os outros ENIGMAX</button>
     </div>
     <script src="feedback.js"></script>
     <!-- Áudio: música comum se chegou corretamente; som de erro se caiu de paraquedas -->
@@ -239,5 +226,10 @@
     </audio>
     <button id="audio-toggle" class="audio-toggle" title="Ativar/desativar áudio" aria-label="Ativar/desativar áudio" style="display:none;">🔇</button>
     <script src="audio-final.js"></script>    <script src="bloqueio.js"></script>
+    <script>
+        document.getElementById('btn-outros-enigmax').addEventListener('click', function () {
+            window.location.href = 'outros-enigmax.html';
+        });
+    </script>
 </body>
 </html>
