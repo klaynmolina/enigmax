@@ -528,6 +528,17 @@ a.gradient:hover {
     cursor: pointer;
     line-height: 1;
 }
+#regras-modal button.send-btn {
+    color: #000;
+    background: linear-gradient(#40e0d0, #40e0d0) padding-box,
+        linear-gradient(to left, turquoise, steelblue, rebeccapurple) border-box;
+}
+#regras-modal button.send-btn:hover {
+    color: #000;
+    background: linear-gradient(#7ff0e6, #7ff0e6) padding-box,
+        linear-gradient(to left, turquoise, steelblue, rebeccapurple) border-box;
+    box-shadow: 0 0 18px rgba(64, 224, 208, 0.45);
+}
 
 /* Capa da página inicial */
 .capa, .capa-index {

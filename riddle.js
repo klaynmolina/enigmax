@@ -266,6 +266,19 @@ async function continuar() {
         return;
     }
 
+    // Resposta com acento (ex.: "Café") que, normalizada, seria a certa:
+    // abre a pegadinha das regras em vez de aceitar a grafia errada.
+    if (/[\u00c0-\u017f]/.test(palavra)) {
+        var palavraSemAcento = palavra.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+        for (const token of vault) {
+            const resAcento = await decryptPayload(palavraSemAcento, token);
+            if (resAcento && resAcento.endsWith(".html")) {
+                window.abrirModalRegras("Tu leu as regras né?", null, true, "Tá 🤦🏻‍♀️");
+                return;
+            }
+        }
+    }
+
     feedback.textContent = "Validando...";
 
     try {
@@ -277,6 +290,23 @@ async function continuar() {
                 window.location.href = result;
                 return;
             }
+        }
+
+        // Contador de erros: após 10 tentativas erradas (sem acento/resposta certa) → modal de pegadinha
+        var novosErros = 0;
+        var chaveErr = "erros_nivel_" + (location.pathname.split("/").pop() || "index.html");
+        var abriuErr = false;
+        try {
+            var errosAtuais = parseInt(sessionStorage.getItem(chaveErr) || "0", 10);
+            novosErros = errosAtuais + 1;
+            sessionStorage.setItem(chaveErr, String(novosErros));
+            abriuErr = sessionStorage.getItem(chaveErr + "_misericordia") === "1";
+            if (novosErros > 10 && !abriuErr) { sessionStorage.setItem(chaveErr + "_misericordia", "1"); }
+        } catch (e) { novosErros = 1; }
+
+        if (novosErros > 10 && !abriuErr) {
+            window.abrirModalRegras("Misericórdia!", "Ta testando o dicionário inteiro?", true, "agora vai! 💜");
+            return;
         }
 
         feedback.innerHTML = "Você está tentando adivinhar ou escreveu errado?<br>Tente novamente.";
