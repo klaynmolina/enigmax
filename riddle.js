@@ -309,8 +309,9 @@ async function continuar() {
             return;
         }
 
-        feedback.innerHTML = "Você está tentando adivinhar ou escreveu errado?<br>Tente novamente.";
-        input.focus();
+        // Erro de grafia / resposta errada: modal pegadinha com dica de letra
+        window.abrarModalRegras("É... Quase lá...", "Tem alguma letra fora do lugar?", true, "🤔🧐");
+        return;
     } catch (err) {
         feedback.textContent = "Erro ao validar resposta.";
     }

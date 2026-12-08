@@ -283,8 +283,9 @@ document.getElementById("btnProximo").addEventListener("click", async function (
             return;
         }
 
-        feedback.innerHTML = "Você está tentando adivinhar ou escreveu errado?<br>Tente novamente.";
-        input.focus();
+        // Erro de grafia / resposta errada: modal pegadinha com dica de letra
+        window.abrirModalRegras("É... Quase lá...", "Tem alguma letra fora do lugar?", true, "🤔🧐");
+        return;
     }
 });
 
