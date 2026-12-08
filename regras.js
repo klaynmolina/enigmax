@@ -13,10 +13,10 @@
                 '<p id="regras-p1">Descubra a palavra-chave em cada nível (sem espaços e sem acentos).</p>' +
                 '<p id="regras-p2">Avance inserindo a resposta na caixa de resposta de cada nível (sem espaços e sem acentos). Não é possível acessar níveis diretamente pelo endereço do navegador.</p>' +
                 '<p id="regras-p3">Use sua observação, lógica, atenção aos detalhes e, se quiser, pesquisas externas.</p>' +
+                '<div id="regras-msg" style="display:none; text-align:center; margin-top:15px;"></div>' +
                 '<div id="regras-botoes" style="display:none; text-align:center; margin-top:20px;">' +
                     '<button type="button" id="btn-regras-voltar" class="send-btn">Voltar ao nível</button>' +
                 '</div>' +
-                '<div id="regras-msg" style="display:none; text-align:center; margin-top:15px;"></div>' +
             '</div>';
         document.body.appendChild(m);
         return m;
